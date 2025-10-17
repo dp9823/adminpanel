@@ -1,0 +1,59 @@
+<div class="d-flex align-items-center justify-content-center vh-100 bg-light">
+    <div class="card p-4 shadow" style="width: 100%; max-width: 400px;">
+        <h3 class="text-center mb-4 text-primary fw-bold">Login</h3>
+
+        <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)">
+            <!-- Email -->
+            <div class="mb-3">
+                <label for="email" class="form-label fw-semibold">Email</label>
+                <input type="email" id="email" class="form-control" placeholder="Enter email" ngModel name="email"
+                    required email #emailRef="ngModel" />
+                @if (emailRef.touched && emailRef.invalid) {
+                <div class="text-danger small mt-1">
+                    @if (emailRef.errors?.['required']) {
+                    <div>Email is required.</div>
+                    }
+                    @if (emailRef.errors?.['email']) {
+                    <div>Enter a valid email.</div>
+                    }
+                </div>
+                }
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label for="password" class="form-label fw-semibold">Password</label>
+                <input [type]="showPassword ? 'text' : 'password'" id="password" class="form-control"
+                    placeholder="Enter password" ngModel name="password" required [pattern]="passwordPattern"
+                    #passwordRef="ngModel" />
+                @if (passwordRef.touched && passwordRef.invalid) {
+                <div class="text-danger small mt-1">
+                    @if (passwordRef.errors?.['required']) {
+                    <div>Password is required.</div>
+                    }
+                    @if (passwordRef.errors?.['pattern']) {
+                    <div>
+                        Must be at least 8 chars, include uppercase, number, and special char.
+                    </div>
+                    }
+                </div>
+                }
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="btn btn-primary w-100 fw-bold" [disabled]="!loginForm.valid">
+                Login
+            </button>
+        </form>
+
+        <div class="text-center mt-3">
+            <p class="mb-0">
+                Don't have an account?
+                <a (click)="register()" class="text-primary text-decoration-none fw-semibold"
+                    style="cursor: pointer;">
+                    Register
+                </a>
+            </p>
+        </div>
+    </div>
+</div>

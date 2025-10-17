@@ -1,0 +1,13 @@
+.sidebar {
+    width: 250px;
+    overflow-x: hidden;
+
+    .nav-link.active {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+    }
+
+    .btn {
+        border: none;
+    }
+}

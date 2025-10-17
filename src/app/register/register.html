@@ -1,0 +1,125 @@
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Register</h2>
+
+    <form #registerForm="ngForm" (ngSubmit)="onRegister(registerForm)" enctype="multipart/form-data">
+        <div class="row">
+            <!-- Personal Details -->
+            <div class="col-md-6">
+                <h5 class="mb-3">Personal Details</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" class="form-control" name="name" ngModel required #name="ngModel" />
+                    @if (name.invalid && name.touched) {
+                    <div class="text-danger small">Name is required.</div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Gender</label>
+                    <select class="form-select" name="gender" ngModel required #gender="ngModel">
+                        <option value="" disabled selected>Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                    @if (gender.invalid && gender.touched) {
+                    <div class="text-danger small">Gender is required.</div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Birthdate</label>
+                    <input type="date" class="form-control" name="birthdate" ngModel required #birthdate="ngModel"
+                        (change)="calculateAge(registerForm)" />
+                    @if (birthdate.invalid && birthdate.touched) {
+                    <div class="text-danger small">Birthdate is required.</div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Age</label>
+                    <input type="number" class="form-control" name="age" [value]="age" ngModel readonly />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nationality</label>
+                    <input type="text" class="form-control" name="nationality" ngModel required
+                        #nationality="ngModel" />
+                    @if (nationality.invalid && nationality.touched) {
+                    <div class="text-danger small">Nationality is required.</div>
+                    }
+                </div>
+            </div>
+
+
+            <!-- Account Details -->
+            <div class="col-md-6">
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" name="email" ngModel required email #email="ngModel" />
+                    @if (email.invalid && email.touched) {
+                    <div class="text-danger small">
+                        @if (email.errors?.['required']) {
+                        <div>Email is required.</div>
+                        }
+                        @if (email.errors?.['email']) {
+                        <div>Invalid email format.</div>
+                        }
+                    </div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input [type]="showPassword ? 'text' : 'password'" class="form-control" name="password" ngModel
+                        required #password="ngModel" /><button type="button" class="btn btn-outline-secondary mt-2"
+                        (click)="togglePassword()">{{ showPassword ? 'Hide' : 'Show' }}</button>
+                    @if (password.invalid && password.touched) {
+                    <div class="text-danger small">Password is required.</div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Confirm Password</label>
+                    <input [type]="showConfirmPassword ? 'text' : 'password'" class="form-control"
+                        name="confirmPassword" ngModel required #confirmPassword="ngModel" />
+                    @if (confirmPassword.invalid && confirmPassword.touched) {
+                    <div class="text-danger small">Confirm Password is required.</div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea class="form-control" rows="2" name="address" ngModel required
+                        #address="ngModel"></textarea>
+                    @if (address.invalid && address.touched) {
+                    <div class="text-danger small">Address is required.</div>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">City</label>
+                    <input type="text" class="form-control" name="city" ngModel required #city="ngModel" />
+                    @if (city.invalid && city.touched) {
+                    <div class="text-danger small">City is required.</div>
+                    }
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="tel" class="form-control" name="number" ngModel required maxlength="10"
+                        inputmode="numeric" (input)="onNumberInput($event)" #number="ngModel" />
+                    @if (number.invalid && number.touched) {
+                    <div class="text-danger small">Mobile number is required.</div>
+                    }
+                </div>
+
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <button type="submit" class="btn btn-primary" [disabled]="!registerForm.valid">Register</button>
+        </div>
+    </form>
+</div>

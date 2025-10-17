@@ -1,0 +1,38 @@
+<div class="container mt-4">
+  <h3 class="text-primary mb-4 text-center fw-bold">User Dashboard</h3>
+
+  @if (users.length > 0) {
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-primary">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Mobile No</th>
+            <th>Email ID</th>
+            <th>Country</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users; track $index) {
+            <tr>
+              <td>{{ $index + 1 }}</td>
+              <td>{{ user.name }}</td>
+              <td>{{ user.number }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.city || 'N/A' }}</td>
+              <td>
+                <button class="btn btn-danger btn-sm" (click)="deleteUser($index)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="text-center text-muted">No registered users found.</p>
+  }
+</div>
